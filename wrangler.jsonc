@@ -1,0 +1,17 @@
+// Cloudflare Workers configuration.
+// The app is a folder of static files (./dist). The Worker in ./worker only
+// handles /api/* (web page text and YouTube comments).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "textminer",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (set in the Cloudflare dashboard or with `npx wrangler secret put`):
+  //   YOUTUBE_API_KEY  optional, enables YouTube comments
+}
