@@ -28,7 +28,7 @@
   </a>
   <nav>
     <button class="btn ghost small light" type="button" onclick={() => (showAbout = !showAbout)} aria-expanded={showAbout}>About</button>
-    <a class="btn ghost small light" href="https://github.com/amir96rk/textminer-lab" rel="noopener">GitHub</a>
+    <a class="btn ghost small light" href="https://github.com/amir96rk/Mine-Lab" rel="noopener">GitHub</a>
   </nav>
 </header>
 

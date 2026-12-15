@@ -40,6 +40,8 @@ files, a `.csv` column, a public web page, or YouTube comments.
 Requirements: Node.js 22.12+.
 
 ```bash
+git clone https://github.com/amir96rk/Mine-Lab.git
+cd Mine-Lab
 npm install
 npm run dev        # app at http://localhost:5173 (no web/YouTube helper)
 npm test           # engine tests
