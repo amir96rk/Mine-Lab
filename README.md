@@ -1,4 +1,4 @@
-# TextMiner
+# TextMiner Lab
 
 **An interactive text mining lab that runs in your browser.** Pick some texts,
 stack up text-mining steps into a pipeline, and see every result next to the
@@ -75,7 +75,7 @@ results and code panel are generated from it.
 
 ## Credits and licences
 
-TextMiner's code is MIT-licensed. Bundled word lists keep their own terms:
+TextMiner Lab's code is MIT-licensed. Bundled word lists keep their own terms:
 
 - Stop words: Snowball, SMART and Onix lists as distributed in tidytext; NLTK; spaCy (MIT).
 - **Bing** opinion lexicon: Minqing Hu and Bing Liu, *Mining and Summarizing Customer Reviews*, KDD 2004.

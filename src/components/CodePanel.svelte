@@ -43,7 +43,7 @@
     const blob = new Blob([out.code], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = app.codeLang === 'r' ? 'textminer-pipeline.R' : 'textminer_pipeline.py';
+    a.download = app.codeLang === 'r' ? 'textminer-lab-pipeline.R' : 'textminer_lab_pipeline.py';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

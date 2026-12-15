@@ -171,7 +171,7 @@
       <input type="url" bind:value={url} placeholder="https://…" aria-label="Web page address" />
       <label class="small agree"><input type="checkbox" bind:checked={agreed} /> I will use this page's text only for my own analysis and learning.</label>
       <button class="btn primary small" type="button" disabled={!agreed || !/^https?:\/\//.test(url.trim()) || busy} onclick={fetchWeb}>{busy ? 'Loading…' : 'Get the text'}</button>
-      <details class="small policy"><summary>How TextMiner respects copyright</summary>
+      <details class="small policy"><summary>How TextMiner Lab respects copyright</summary>
         <ul>
           <li>It reads only the main text of one public page, and only if the site's <code>robots.txt</code> allows it.</li>
           <li>Nothing is stored. The text lives in your browser tab until you close it, and the analysis runs there.</li>
@@ -187,7 +187,7 @@
       </div>
       <p class="muted small">Comments come from YouTube's official Data API, the way YouTube allows apps to read them.</p>
       <details class="small policy"><summary>Want the video's transcript instead?</summary>
-        <p>YouTube only lets apps download captions of videos you own, so TextMiner cannot fetch other people's transcripts. You can copy one yourself: under the video, open <b>…more</b> → <b>Show transcript</b>, click the ⋮ menu → <b>Toggle timestamps</b>, select the text, and paste it in the <b>Paste</b> tab.</p>
+        <p>YouTube only lets apps download captions of videos you own, so TextMiner Lab cannot fetch other people's transcripts. You can copy one yourself: under the video, open <b>…more</b> → <b>Show transcript</b>, click the ⋮ menu → <b>Toggle timestamps</b>, select the text, and paste it in the <b>Paste</b> tab.</p>
       </details>
     {/if}
     {#if msg}<p class="note small" role="status">{msg}</p>{/if}

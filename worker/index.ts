@@ -1,5 +1,5 @@
 /**
- * TextMiner's only server code: two small read-only helpers that the browser
+ * TextMiner Lab's only server code: two small read-only helpers that the browser
  * cannot do itself because of CORS.
  *
  *   GET /api/fetch?url=…    main text of one public web page
@@ -18,8 +18,8 @@ export interface Env {
   YOUTUBE_API_KEY?: string;
 }
 
-const UA = 'TextMinerBot/1.0 (educational text analysis; one page on request; respects robots.txt)';
-const BOT = 'textminerbot';
+const UA = 'TextMinerLabBot/1.0 (educational text analysis; one page on request; respects robots.txt)';
+const BOT = 'textminerlabbot';
 const MAX_BYTES = 3 * 1024 * 1024;
 
 const json = (data: unknown, status = 200) =>
@@ -137,7 +137,7 @@ const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').rep
 async function handleFetch(req: Request): Promise<Response> {
   const target = publicUrl(new URL(req.url).searchParams.get('url'));
   if (!target) return json({ error: 'Please enter a full public web address starting with http:// or https://.' }, 400);
-  if (!(await robotsAllows(target))) return json({ error: `${target.hostname} does not allow automated access to this page (robots.txt), so TextMiner will not fetch it. You can copy the text yourself if the site's terms allow it.` }, 403);
+  if (!(await robotsAllows(target))) return json({ error: `${target.hostname} does not allow automated access to this page (robots.txt), so TextMiner Lab will not fetch it. You can copy the text yourself if the site's terms allow it.` }, 403);
   let res: Response;
   try {
     res = await fetch(target.toString(), { headers: { 'user-agent': UA, accept: 'text/html,text/plain;q=0.9' }, redirect: 'follow', signal: AbortSignal.timeout(10_000) });
@@ -145,7 +145,7 @@ async function handleFetch(req: Request): Promise<Response> {
     return json({ error: 'The page did not respond in time.' }, 502);
   }
   const finalUrl = publicUrl(res.url) || target;
-  if (res.status === 401 || res.status === 403 || res.status === 402) return json({ error: 'That page needs a login or subscription, so TextMiner cannot read it.' }, 403);
+  if (res.status === 401 || res.status === 403 || res.status === 402) return json({ error: 'That page needs a login or subscription, so TextMiner Lab cannot read it.' }, 403);
   if (!res.ok) return json({ error: `The site answered with an error (${res.status}).` }, 502);
   const len = Number(res.headers.get('content-length') || 0);
   if (len > MAX_BYTES) return json({ error: 'That page is too large (over 3 MB).' }, 413);
@@ -154,9 +154,9 @@ async function handleFetch(req: Request): Promise<Response> {
     const text = (await res.text()).slice(0, MAX_BYTES);
     return json({ url: finalUrl.toString(), title: finalUrl.pathname.split('/').pop() || finalUrl.hostname, text, words: text.split(/\s+/).filter(Boolean).length });
   }
-  if (!type.includes('html')) return json({ error: `TextMiner reads web pages and plain text only (this is ${type.split(';')[0] || 'an unknown type'}). For PDFs, download the file and use the Files tab.` }, 415);
+  if (!type.includes('html')) return json({ error: `TextMiner Lab reads web pages and plain text only (this is ${type.split(';')[0] || 'an unknown type'}). For PDFs, download the file and use the Files tab.` }, 415);
   const out = await extract(res);
-  if (out.noai) return json({ error: 'This page asks not to be indexed or mined (robots meta tag), so TextMiner will not use it.' }, 403);
+  if (out.noai) return json({ error: 'This page asks not to be indexed or mined (robots meta tag), so TextMiner Lab will not use it.' }, 403);
   if (!out.text) return json({ error: 'No readable text was found on that page (it may be built with JavaScript).' }, 422);
   return json({ url: finalUrl.toString(), title: out.title || finalUrl.hostname, text: out.text, words: out.text.split(/\s+/).length });
 }

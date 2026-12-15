@@ -17,7 +17,7 @@
     const blob = new Blob([toCsv([columns, ...rows])], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `textminer-${csvName}.csv`;
+    a.download = `textminer-lab-${csvName}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

@@ -22,20 +22,20 @@
 <svelte:window onpointermove={onMove} />
 
 <header class="top">
-  <a class="brand" href="/" aria-label="TextMiner home">
+  <a class="brand" href="/" aria-label="TextMiner Lab home">
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5f6b"/><path d="M7 22l5-9 4 6 3-4 6 7z" fill="#f4b740"/><circle cx="22" cy="10" r="3" fill="#fff"/></svg>
-    <span><b>TextMiner</b><small>an interactive text mining lab</small></span>
+    <span><b>TextMiner Lab</b><small>learn text mining, with the R and Python code</small></span>
   </a>
   <nav>
     <button class="btn ghost small light" type="button" onclick={() => (showAbout = !showAbout)} aria-expanded={showAbout}>About</button>
-    <a class="btn ghost small light" href="https://github.com/amir96rk/textminer" rel="noopener">GitHub</a>
+    <a class="btn ghost small light" href="https://github.com/amir96rk/textminer-lab" rel="noopener">GitHub</a>
   </nav>
 </header>
 
 {#if showAbout}
   <section class="about card">
-    <h2>About TextMiner</h2>
-    <p>TextMiner is a teaching tool for text mining. Pick your texts, stack up steps (cleaning, stop words, counting, sentiment, topic models), and see every result next to the R and Python code that does the same thing. It started from the course <i>ISCI 301: Text Mining in Big Data Analytics</i>.</p>
+    <h2>About TextMiner Lab</h2>
+    <p>TextMiner Lab is a teaching tool for text mining. Pick your texts, stack up steps (cleaning, stop words, counting, sentiment, topic models), and see every result next to the R and Python code that does the same thing. It started from the course <i>ISCI 301: Text Mining in Big Data Analytics</i>.</p>
     <p><b>Privacy:</b> everything runs in your browser. Texts you paste or upload never leave your device. Website and YouTube text is fetched through a small helper that stores nothing.</p>
     <p class="small muted"><b>Word lists and credits:</b> stop words from Snowball, SMART, Onix (as in tidytext), NLTK and spaCy; Bing opinion lexicon by Minqing Hu and Bing Liu (KDD 2004); AFINN by Finn Årup Nielsen (ODbL); VADER by C.J. Hutto and Eric Gilbert (ICWSM 2014); embeddings via Transformers.js and sentence-transformers; UMAP, d3, compromise and wink-lemmatizer (MIT/BSD). Made by Amirreza Kalantari.</p>
     <button class="btn small" type="button" onclick={() => (showAbout = false)}>Close</button>
