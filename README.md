@@ -5,7 +5,9 @@ stack up text-mining steps into a pipeline, and see every result next to the
 **R** (tidytext) and **Python** (pandas, NLTK, scikit-learn, BERTopic) code that
 does the same thing.
 
-**Try it:** https://tmlab.amir95rk.workers.dev
+**Try it:** https://amirrezakalantari.dev/textminer/
+
+Made by [Amirreza Kalantari](https://amirrezakalantari.dev) · [amirk@sc.edu](mailto:amirk@sc.edu) · [LinkedIn](https://www.linkedin.com/in/amirreza-kalantari/)
 
 Built for teaching, starting from *ISCI 301: Text Mining in Big Data Analytics*.
 
@@ -45,10 +47,10 @@ Requirements: Node.js 22.12+.
 git clone https://github.com/amir96rk/Mine-Lab.git
 cd Mine-Lab
 npm install
-npm run dev        # app at http://localhost:5173 (no web/YouTube helper)
+npm run dev        # app at http://localhost:5173/textminer/ (no web/YouTube helper)
 npm test           # engine tests
 npm run build      # static files in dist/
-npx wrangler dev   # full app + helper at http://localhost:8787
+npx wrangler dev   # full app + helper at http://localhost:8787/textminer/
 ```
 
 ## Deploy (Cloudflare Workers, free tier)
@@ -57,6 +59,10 @@ npx wrangler dev   # full app + helper at http://localhost:8787
 2. Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. Optional: add a secret **`YOUTUBE_API_KEY`** (Google Cloud → APIs & Services →
    enable *YouTube Data API v3* → Credentials → API key) to switch on YouTube comments.
+
+The app is built to live at `/textminer/`. On its own address, `/` redirects
+there. [amirrezakalantari.dev](https://amirrezakalantari.dev/textminer/) serves the
+same Worker at `/textminer/` through a service binding (see that site's `wrangler.jsonc`).
 
 ## How the code is organised
 
@@ -89,4 +95,4 @@ TextMiner Lab's code is MIT-licensed. Bundled word lists keep their own terms:
   redistribution); export them from R with `tidytext::get_sentiments()` and upload.
 - Libraries: Svelte, d3-force, d3-cloud, umap-js, compromise, wink-lemmatizer, pdf.js, Transformers.js.
 
-Made by [Amirreza Kalantari](https://academic-site.amir95rk.workers.dev).
+Made by [Amirreza Kalantari](https://amirrezakalantari.dev).

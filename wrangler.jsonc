@@ -7,9 +7,10 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
+    // The build puts the app in ./dist/textminer/, so it is served at /textminer/.
     "directory": "./dist",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "binding": "ASSETS",
+    "run_worker_first": ["/textminer/api/*", "/api/*"]
   },
   "observability": { "enabled": true }
   // Secrets (set in the Cloudflare dashboard or with `npx wrangler secret put`):

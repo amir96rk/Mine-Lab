@@ -12,6 +12,8 @@
  *   - nothing is stored or cached; the text goes straight back to the visitor
  *   - a simple per-visitor rate limit
  */
+const BASE = '/textminer/';
+
 export interface Env {
   ASSETS: Fetcher;
   /** Optional. Without it the YouTube helper explains how to add one. */
@@ -199,11 +201,17 @@ async function handleYoutube(req: Request, env: Env): Promise<Response> {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname.startsWith('/api/')) {
+    // The app lives under /textminer/ so it can also be served from
+    // amirrezakalantari.dev/textminer/ (that site forwards those requests here).
+    if (url.pathname === '/' || url.pathname === BASE.slice(0, -1)) {
+      return Response.redirect(new URL(BASE + url.search, url).toString(), 301);
+    }
+    const path = url.pathname.startsWith(BASE) ? url.pathname.slice(BASE.length - 1) : url.pathname;
+    if (path.startsWith('/api/')) {
       if (req.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       if (limited(req.headers.get('cf-connecting-ip') || 'anon')) return json({ error: 'Too many requests. Please wait a few minutes.' }, 429);
-      if (url.pathname === '/api/fetch') return handleFetch(req);
-      if (url.pathname === '/api/youtube') return handleYoutube(req, env);
+      if (path === '/api/fetch') return handleFetch(req);
+      if (path === '/api/youtube') return handleYoutube(req, env);
       return json({ error: 'Not found' }, 404);
     }
     return env.ASSETS.fetch(req);

@@ -91,7 +91,7 @@
   async function fetchWeb() {
     busy = true; msg = '';
     try {
-      const res = await fetch(`/api/fetch?url=${encodeURIComponent(url.trim())}`);
+      const res = await fetch(`${import.meta.env.BASE_URL}api/fetch?url=${encodeURIComponent(url.trim())}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
       setDocs([{ id: 'page_1', title: data.title || data.url, text: data.text, source: data.url }], { kind: 'web', label: data.url });
@@ -104,7 +104,7 @@
   async function fetchYoutube() {
     busy = true; msg = '';
     try {
-      const res = await fetch(`/api/youtube?url=${encodeURIComponent(yt.trim())}&max=${ytMax}`);
+      const res = await fetch(`${import.meta.env.BASE_URL}api/youtube?url=${encodeURIComponent(yt.trim())}&max=${ytMax}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
       setDocs(data.comments.map((c: { id: string; author: string; text: string; likes: number }, i: number) => ({ id: c.id, title: `Comment ${i + 1} (${c.likes} likes)`, text: c.text, source: data.url })), { kind: 'youtube', label: `Comments on “${data.title}”` });
