@@ -4,6 +4,7 @@
   import PipelinePanel from './components/PipelinePanel.svelte';
   import StepView from './components/StepView.svelte';
   import CodePanel from './components/CodePanel.svelte';
+  import References from './components/References.svelte';
   import { onMount } from 'svelte';
 
   const AUTHOR = {
@@ -36,16 +37,22 @@
   </a>
   <nav>
     <a class="byline" href={AUTHOR.site} rel="author">by {AUTHOR.name}</a>
-    <button class="btn ghost small light" type="button" onclick={() => (showAbout = !showAbout)} aria-expanded={showAbout}>About</button>
+    <button class="btn ghost small light" type="button" onclick={() => { showAbout = !showAbout; app.refsOpen = false; }} aria-expanded={showAbout}>About</button>
+    <button class="btn ghost small light" type="button" onclick={() => { app.refsOpen = !app.refsOpen; showAbout = false; }} aria-expanded={app.refsOpen}>References</button>
     <a class="btn ghost small light" href={AUTHOR.github} rel="noopener">GitHub</a>
   </nav>
 </header>
+
+{#if app.refsOpen}
+  <References onclose={() => (app.refsOpen = false)} />
+{/if}
 
 {#if showAbout}
   <section class="about card">
     <h2>About TextMiner Lab</h2>
     <p>TextMiner Lab is a teaching tool for text mining. Pick your texts, stack up steps (cleaning, stop words, counting, sentiment, topic models), and see every result next to the R and Python code that does the same thing. It started from the course <i>ISCI 301: Text Mining in Big Data Analytics</i>.</p>
     <p><b>Privacy:</b> everything runs in your browser. Texts you paste or upload never leave your device. Website and YouTube text is fetched through a small helper that stores nothing.</p>
+    <p class="small muted">Full citations for every method, word list and model are under <button class="linkish" type="button" onclick={() => { showAbout = false; app.refsOpen = true; }}>References</button>.</p>
     <p class="small muted"><b>Word lists and credits:</b> stop words from Snowball, SMART, Onix (as in tidytext), NLTK and spaCy; Bing opinion lexicon by Minqing Hu and Bing Liu (KDD 2004); AFINN by Finn Årup Nielsen (ODbL); VADER by C.J. Hutto and Eric Gilbert (ICWSM 2014); embeddings via Transformers.js and sentence-transformers; UMAP, d3, compromise and wink-lemmatizer (MIT/BSD).</p>
     <p><b>Made by <a href={AUTHOR.site} rel="author">{AUTHOR.name}</a>.</b> Questions, ideas or bugs: <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a> · <a href={AUTHOR.linkedin} rel="noopener">LinkedIn</a> · <a href={`${AUTHOR.github}/issues`} rel="noopener">open an issue on GitHub</a>.</p>
     <button class="btn small" type="button" onclick={() => (showAbout = false)}>Close</button>
@@ -102,6 +109,7 @@
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; max-width: 110rem; margin: 0 auto; padding: 1rem 1.2rem 1.5rem; border-top: 1px solid var(--line, #dde3e8); color: var(--muted, #5b6b78); font-size: 0.9rem; }
   .foot .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
   .foot a { color: inherit; }
+  .linkish { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; }
   .btn.light { color: #e8eef3; }
   .btn.light:hover { background: #ffffff1a; }
   .about { margin: 1rem auto 0; max-width: 60rem; padding: 1rem 1.2rem; }

@@ -39,6 +39,18 @@ files, a `.csv` column, a public web page, or YouTube comments.
 - The BERTopic-style step downloads an open embedding model (~25 MB) from
   Hugging Face into your browser the first time; your texts stay local.
 
+## References and citing
+
+The app has a **References** panel (top right) with full citations for every
+method, word list, model and library it uses, and each step lists its key
+references under "How it works". The list lives in
+[`src/engine/references.ts`](src/engine/references.ts).
+
+To cite TextMiner Lab, use [`CITATION.cff`](CITATION.cff) (GitHub shows a
+"Cite this repository" button) or:
+
+> Kalantari, A. (2026). *TextMiner Lab: An interactive text mining lab with R and Python code* [Computer software]. https://amirrezakalantari.dev/textminer/
+
 ## Run it yourself
 
 Requirements: Node.js 22.12+.

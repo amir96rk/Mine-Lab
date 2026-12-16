@@ -5,6 +5,7 @@
   import { userLexicons } from '../engine/data';
   import ParamsForm from './ParamsForm.svelte';
   import Blocks from './Blocks.svelte';
+  import { MODULE_REFS, REFS } from '../engine/references';
 
   let { uid }: { uid: string } = $props();
   let step = $derived(app.steps.find((s) => s.uid === uid)!);
@@ -46,6 +47,12 @@
   <details class="explain" open>
     <summary>How it works</summary>
     <p>{mod.explain}</p>
+    {#if MODULE_REFS[mod.id]?.length}
+      <p class="keyrefs small">Key references:{' '}
+        {#each MODULE_REFS[mod.id].map((id) => REFS.get(id)).filter((r) => !!r) as r, i}{#if i}<span aria-hidden="true">{' · '}</span>{/if}<a href={r!.url} target="_blank" rel="noopener" title={`${r!.title}`}>{r!.short}</a>{/each}
+        <span aria-hidden="true">{' · '}</span><button class="linkish" type="button" onclick={() => { app.refsOpen = true; window.scrollTo({ top: 0, behavior: 'smooth' }); }}>All references</button>
+      </p>
+    {/if}
   </details>
 
   <ParamsForm defs={mod.params} bind:params={step.params} onchange={() => schedule()} />
@@ -85,6 +92,9 @@
 </article>
 
 <style>
+  .keyrefs { margin-top: 0.5rem; color: var(--muted); }
+  .keyrefs a { color: var(--accent); }
+  .linkish { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; }
   .step { padding: 1rem 1.2rem 1.2rem; }
   header { display: flex; gap: 0.75rem; align-items: flex-start; }
   .num { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; }

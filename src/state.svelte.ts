@@ -20,6 +20,8 @@ export const app = $state({
   /** Model steps only run after the user presses Run (they can be slow). */
   armed: {} as Record<string, string>,
   codeLang: 'r' as 'r' | 'py',
+  /** The References panel under the header. */
+  refsOpen: false,
 });
 
 export const isModel = (s: Step) => byId.get(s.module)?.category === 'model';
