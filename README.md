@@ -5,6 +5,8 @@ stack up text-mining steps into a pipeline, and see every result next to the
 **R** (tidytext) and **Python** (pandas, NLTK, scikit-learn, BERTopic) code that
 does the same thing.
 
+**Try it:** https://tmlab.amir95rk.workers.dev
+
 Built for teaching, starting from *ISCI 301: Text Mining in Big Data Analytics*.
 
 ## What it can do
@@ -51,7 +53,7 @@ npx wrangler dev   # full app + helper at http://localhost:8787
 
 ## Deploy (Cloudflare Workers, free tier)
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Import a repository** → pick this repo.
+1. Cloudflare dashboard → **Workers & Pages → Create → Import a repository** → pick this repo. Name the project `tmlab` (it must match `name` in `wrangler.jsonc`).
 2. Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. Optional: add a secret **`YOUTUBE_API_KEY`** (Google Cloud → APIs & Services →
    enable *YouTube Data API v3* → Credentials → API key) to switch on YouTube comments.

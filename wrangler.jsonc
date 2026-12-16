@@ -3,7 +3,7 @@
 // handles /api/* (web page text and YouTube comments).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "textminer-lab",
+  "name": "tmlab",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
