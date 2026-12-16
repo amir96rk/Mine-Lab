@@ -285,7 +285,14 @@ export const bertopic: Module = {
     return { state, blocks };
   },
   r({ p }) {
-    return { libs: [], body: `# BERTopic is a Python library. From R you can call it through reticulate:\nlibrary(reticulate)\nbertopic <- import("bertopic")\numap <- import("umap")\nhdbscan <- import("hdbscan")\n\nmodel <- bertopic$BERTopic(\n  embedding_model = ${q(String(p.model).replace('Xenova/', 'sentence-transformers/'))},\n  umap_model = umap$UMAP(n_neighbors = ${p.neighbors}L, n_components = ${p.components}L,\n                         min_dist = ${p.minDist}, random_state = ${p.seed}L),\n  hdbscan_model = hdbscan$HDBSCAN(min_cluster_size = ${p.minCluster ?? 5}L),\n  top_n_words = ${p.top}L)\nout <- model$fit_transform(docs$text)\nmodel$get_topic_info()` };
+    const texts = p.split === 'sentences' ? 'unnest_tokens(docs, sentence, text, token = "sentences", to_lower = FALSE)$sentence' : p.split === 'paragraphs' ? 'unnest_tokens(docs, paragraph, text, token = "paragraphs", to_lower = FALSE)$paragraph' : 'docs$text';
+    const emb = p.model === 'lsa'
+      ? `sk <- import("sklearn")\nembedding_model <- sk$pipeline$make_pipeline(\n  sk$feature_extraction$text$TfidfVectorizer(),\n  sk$decomposition$TruncatedSVD(50L))`
+      : `st <- import("sentence_transformers")\nembedding_model <- st$SentenceTransformer(${q(String(p.model).replace('Xenova/', p.model === 'Xenova/bge-small-en-v1.5' ? 'BAAI/' : 'sentence-transformers/'))})`;
+    const cluster = p.clusterer === 'kmeans'
+      ? `cluster_model <- import("sklearn.cluster")$KMeans(n_clusters = ${p.k}L, random_state = ${p.seed}L)`
+      : `cluster_model <- import("hdbscan")$HDBSCAN(min_cluster_size = ${p.minCluster ?? 5}L, prediction_data = TRUE)`;
+    return { libs: [], body: `# BERTopic is a Python library. From R you can call it through reticulate:\nlibrary(reticulate)\nbertopic <- import("bertopic")\numap <- import("umap")\n\ntexts <- ${texts}\n${emb}\n${cluster}\n\nmodel <- bertopic$BERTopic(\n  embedding_model = embedding_model,\n  umap_model = umap$UMAP(n_neighbors = ${p.neighbors}L, n_components = ${p.components}L,\n                         min_dist = ${p.minDist}, metric = "cosine", random_state = ${p.seed}L),\n  hdbscan_model = cluster_model,\n  top_n_words = ${p.top}L)\nout <- model$fit_transform(texts)\nmodel$get_topic_info()` };
   },
   py({ p }) {
     const split = p.split === 'sentences' ? `from nltk.tokenize import sent_tokenize\ntexts = [s for t in docs["text"] for s in sent_tokenize(t)]` : p.split === 'paragraphs' ? `texts = [s.strip() for t in docs["text"] for s in t.split("\\n") if s.strip()]` : `texts = docs["text"].tolist()`;
